@@ -37,7 +37,7 @@ lab:
 
 1. 演習用仮想マシンでVisual Studio Code を開きます。
 
-1. コマンド パレット (*Ctrl + Shift + P*) を開き、`Git:clone` コマンドを入力してEnterキーを押下します。その後、`https://github.com/microsoftlearning/mslearn-ai-studio` リポジトリURLを入力して任意のローカル フォルダーにクローンします。表示されるメッセージに合わせてクローニングしたフォルダをVisual Studio Code上で開きます。
+1. コマンド パレット (*Ctrl + Shift + P*) を開き、`Git:clone` コマンドを入力してEnterキーを押下します。その後、`https://github.com/microsoftlearning/mslearn-ai-studio` リポジトリURLを入力して任意のローカル フォルダー（ドキュメントフォルダなど）にクローンします。表示されるメッセージに合わせてクローニングしたフォルダをVisual Studio Code上で開きます。
 
     作成者を信頼することを確認するメッセージが表示される場合があります。 **[はい、作成者を信頼します]** をクリックして進めます。
 
@@ -46,7 +46,7 @@ lab:
 1. Visual Studio Code で **[拡張機能]** ペイン（画面左側のブロック状のアイコン）を表示します。**Python** 拡張機能を検索してインストールします。
 
 1. [エクスプローラー] ペイン（画面左側のファイルが重なっているアイコン）で、**/Labfiles/foundry-chat/python/chat-app** にあるアプリケーション コード ファイルを含むフォルダーに移動します。 アプリケーション フローには以下が含まれます。
-    
+   
     - **.env** (アプリケーション構成ファイル)
     - **requirements.txt** (インストールする必要がある Python パッケージの依存関係)
     - **chat-app.py** (チャット アプリケーションのコード ファイル)
