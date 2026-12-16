@@ -294,7 +294,7 @@ OpenAI SDK には、実行時間の長いモデルまたはエージェント操
    from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
    ```
 
-1. **main** 関数では、構成ファイルからエンドポイントとキーを読み込むためのコードが既に提供されていることに注目してください。 次に、**Initialize the async OpenAI client (非同期 OpenAI クライアントを初期化する)** というコメントを見つけ、次のコードを追加して、OpenAI API 用のクライアントを作成します。
+1. **main** 関数では、構成ファイルからエンドポイントとキーを読み込むためのコードが既に提供されていることに注目してください。 次に、**Initialize an async OpenAI client (非同期 OpenAI クライアントを初期化する)** というコメントを見つけ、次のコードを追加して、OpenAI API 用のクライアントを作成します。
 
     ```python
            # Initialize an async OpenAI client
