@@ -88,35 +88,35 @@ lab:
 1. **main** 関数では、構成ファイルからエンドポイントとキーを読み込むためのコードが既に提供されていることに注目してください。 次に、**Initialize the OpenAI client (OpenAI クライアントを初期化する)** というコメントを見つけ、次のコードを追加して、OpenAI API 用のクライアントを作成します。
 
     ```python
-   # Initialize the OpenAI client
-   token_provider = get_bearer_token_provider(
-        DefaultAzureCredential(), "https://ai.azure.com/.default"
-   )
-    
-   openai_client = OpenAI(
-        base_url=azure_openai_endpoint,
-        api_key=token_provider
-   )
+           # Initialize the OpenAI client
+           token_provider = get_bearer_token_provider(
+               DefaultAzureCredential(), "https://ai.azure.com/.default"
+           )   
+   
+           openai_client = OpenAI(
+               base_url=azure_openai_endpoint,
+               api_key=token_provider
+           )
    ```
 
 1. **main** 関数で、ユーザーがアプリを終了するまでユーザー プロンプトを要求するコードが提供されていることに注目してください。 このループ内で、**Get a response (応答を取得する)** コメントを検索し、次のコードを追加します。
 
     ```python
-   # Get a response
-   completion = openai_client.chat.completions.create(
-        model=model_deployment,
-        messages=[
-            {
-                "role": "system",
-                "content": "You are a helpful AI assistant that answers questions and provides information."
-            },
-            {
-                "role": "user",
-                "content": input_text
-            }
-        ]
-   )
-   print(completion.choices[0].message.content)
+               # Get a response
+               completion = openai_client.chat.completions.create(
+                   model=model_deployment,
+                   messages=[
+                       {
+                           "role": "system",
+                           "content": "You are a helpful AI assistant that answers questions and provides information."
+                       },
+                       {
+                           "role": "user",
+                           "content": input_text
+                       }
+                   ]
+               )
+               print(completion.choices[0].message.content)
    ```
 
     *ChatCompletions* API は、*messages* の JSON コレクションを使用して会話をカプセル化します。 多くの場合、これらは、モデルに指示を提供する "システム プロンプト" と、ユーザーの入力を含む "ユーザー プロンプト" で構成されます。
@@ -156,13 +156,13 @@ lab:
 1. **chat-app.py** コードの **main** 関数で、**Get a response (応答を取得する)** コメントの下のコードを、*Responses* API を使用する次のコードに置き換えます。
 
     ```python
-   # Get a response
-   response = openai_client.responses.create(
-                model=model_deployment,
-                instructions="You are a helpful AI assistant that answers questions and provides information.",
-                input=input_text
-   )
-   print(response.output_text)
+               # Get a response
+               response = openai_client.responses.create(
+                   model=model_deployment,
+                   instructions="You are a helpful AI assistant that answers questions and provides information.",
+                   input=input_text
+               )
+               print(response.output_text)
    ```
 
     システム メッセージが *instructions* パラメーターに、ユーザー プロンプトが *input* パラメーターに割り当てられている、より単純な構文に注目してください。
@@ -200,15 +200,15 @@ lab:
 1. **Get a response (応答を取得する)** コメントの下のコードを変更し、要求時に前回の応答 ID を渡すようにします。その後、新しい応答 ID を取得して次回に追加できるようにします。
 
     ```python
-   # Get a response
-   response = openai_client.responses.create(
-                model=model_deployment,
-                instructions="You are a helpful AI assistant that answers questions and provides information.",
-                input=input_text,
-                previous_response_id=last_response_id,
-   )
-   print(response.output_text)
-   last_response_id = response.id
+               # Get a response
+               response = openai_client.responses.create(
+                           model=model_deployment,
+                           instructions="You are a helpful AI assistant that answers questions and provides information.",
+                           input=input_text,
+                           previous_response_id=last_response_id,
+               )
+               print(response.output_text)
+               last_response_id = response.id
    ```
 
     この手法を使用すると、コンテキストを維持するために前の応答の ID を渡すことができます。 また、会話を誘導したり、以前の会話スレッドを再開したりするために、任意の以前の応答から ID を渡す、より複雑なロジックを実装することもできます。
@@ -234,25 +234,25 @@ lab:
 
 ### ストリーミング" 応答を実装する
 
-長い応答を処理するために "ストリーミング" を使用すると、完全なテキストが返される前に部分的な応答の処理を開始できます。**
+長い応答を処理するために "ストリーミング" を使用すると、完全なテキストが返される前に部分的な応答の処理を開始できます。
 
-1. **chat-app.py** コードの **main** 関数で、**Get a response (応答を取得する)** コメントの下のコードを、"ストリーミング" を使用する次のコードに置き換えます。**
+1. **chat-app.py** コードの **main** 関数で、**Get a response (応答を取得する)** コメントの下のコードを、"ストリーミング" を使用する次のコードに置き換えます。
 
     ```python
-   # Get a response
-   stream = openai_client.responses.create(
-                model=model_deployment,
-                instructions="You are a helpful AI assistant that answers questions and provides information.",
-                input=input_text,
-                previous_response_id=last_response_id,
-                stream=True
-   )
-   for event in stream:
-        if event.type == "response.output_text.delta":
-            print(event.delta, end="")
-        elif event.type == "response.completed":
-            last_response_id = event.response.id
-   print()
+               # Get a response
+               stream = openai_client.responses.create(
+                           model=model_deployment,
+                           instructions="You are a helpful AI assistant that answers questions and provides information.",
+                           input=input_text,
+                           previous_response_id=last_response_id,
+                           stream=True
+               )
+               for event in stream:
+                    if event.type == "response.output_text.delta":
+                        print(event.delta, end="")
+                    elif event.type == "response.completed":
+                        last_response_id = event.response.id
+               print()
    ```
 
     *stream=True* パラメーターは、新しいチャンク (または "差分") の処理の準備が整うと "イベント" が発生するストリーム化された応答を作成します。****
@@ -297,31 +297,31 @@ OpenAI SDK には、実行時間の長いモデルまたはエージェント操
 1. **main** 関数では、構成ファイルからエンドポイントとキーを読み込むためのコードが既に提供されていることに注目してください。 次に、**Initialize the async OpenAI client (非同期 OpenAI クライアントを初期化する)** というコメントを見つけ、次のコードを追加して、OpenAI API 用のクライアントを作成します。
 
     ```python
-   # Initialize an async OpenAI client
-   credential = DefaultAzureCredential()
-   token_provider = get_bearer_token_provider(
-    credential, "https://ai.azure.com/.default"
-   )
+           # Initialize an async OpenAI client
+           credential = DefaultAzureCredential()
+           token_provider = get_bearer_token_provider(
+            credential, "https://ai.azure.com/.default"
+           )
 
-   async_client = AsyncOpenAI(
-        base_url=azure_openai_endpoint,
-        api_key=token_provider
-   )
+           async_client = AsyncOpenAI(
+                base_url=azure_openai_endpoint,
+                api_key=token_provider
+           )
    ```
 
 1. **main** 関数で、ユーザーがアプリを終了するまでユーザー プロンプトを要求するコードが提供されていることに注目してください。 このループ内で、**Await an asynchronous response (非同期応答を待機する)** コメントを検索し、次のコードを追加します。
 
     ```python
-   # Await an asynchronous response
-   response = await async_client.responses.create(
-                model=model_deployment,
-                instructions="You are a helpful AI assistant that answers questions and provides information.",
-                input=input_text,
-                previous_response_id=last_response_id
-   )
-   assistant_text = response.output_text
-   print("Assistant:", assistant_text)
-   last_response_id = response.id
+               # Await an asynchronous response
+               response = await async_client.responses.create(
+                            model=model_deployment,
+                            instructions="You are a helpful AI assistant that answers questions and provides information.",
+                            input=input_text,
+                            previous_response_id=last_response_id
+               )
+               assistant_text = response.output_text
+               print("Assistant:", assistant_text)
+               last_response_id = response.id
    ```
 
     このコードは、モデルからの非同期応答を待機します。
@@ -329,8 +329,8 @@ OpenAI SDK には、実行時間の長いモデルまたはエージェント操
 1. **main** 関数の末尾にある **finally** ブロックで、**Close the async client session (非同期クライアント セッションを閉じる)** というコメントを見つけ、次のコードを追加して非同期クライアントを閉じます。
 
     ```python
-   # Close the async client session
-    await credential.close()
+           # Close the async client session
+           await credential.close()
    ```
 
 1. コード ファイルに加えた変更を保存します。 次に [ターミナル] ペインで、次のコマンドを入力して、プログラムを実行します。
